@@ -63,3 +63,11 @@ export interface SuggestionModelOutput {
     reason?: string;
   }>;
 }
+
+export interface SessionExport {
+  exportedAt: string;
+  transcript: string;
+  suggestionBatches: SuggestionBatch[];
+  chatHistory: ChatMessage[];
+  settingsSnapshot: AppSettings;
+}
