@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TwinMind Live Suggestions
 
-## Getting Started
+Real-time AI meeting copilot built with Next.js + Groq.
 
-First, run the development server:
+This application listens to live microphone audio, converts speech into rolling transcript chunks, and generates 3 intelligent real-time suggestions based on the latest conversation context.
+
+It also supports transcript-aware chat, session export, configurable prompts, and live chunk processing.
+
+---
+
+# Live Features
+
+## 🎙 Real-Time Recording
+- Start / Stop microphone recording
+- Automatic chunking every configurable interval
+- Final partial chunk processed on stop
+
+## 📝 Rolling Transcript
+- Transcript stored as timestamped chunks
+- Auto-scroll to newest chunk
+- Combined context window for AI reasoning
+
+## 💡 AI Suggestions
+Each chunk automatically generates:
+
+- Questions to ask
+- Talking points
+- Clarifications
+- Action items
+- Fact checks
+
+Exactly 3 structured suggestions per batch.
+
+## 💬 Detailed AI Chat
+Click any suggestion to generate a deeper transcript-aware response.
+
+Manual chat also supported.
+
+## ⚙ Settings
+- Groq API Key
+- Chunk interval
+- Prompt tuning
+- Token controls
+- Temperature
+
+## 📤 Export
+Export full session as JSON including:
+
+- transcript chunks
+- suggestions
+- chat history
+- settings snapshot
+
+---
+
+# Tech Stack
+
+## Frontend + Backend
+- Next.js 16
+- React
+- TypeScript
+- Tailwind CSS
+
+## AI APIs
+- Groq Whisper Large V3 (speech-to-text)
+- Groq LLM for suggestions + chat
+
+## Browser APIs
+- MediaRecorder
+- getUserMedia
+
+---
+
+# Architecture
+
+Mic Input
+↓
+Audio Chunk Recorder
+↓
+Groq Whisper Transcription
+↓
+Transcript Chunks
+↓
+Suggestion Engine
+↓
+Chat + Export + Settings
+
+---
+
+# Why This Project Matters
+
+Meetings are noisy and fast.
+
+People miss:
+- action items
+- blockers
+- decisions
+- follow-up questions
+
+TwinMind acts like a real-time copilot that listens, summarizes, and suggests what matters most.
+
+---
+
+# How to Run Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

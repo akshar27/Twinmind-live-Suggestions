@@ -67,6 +67,7 @@ export interface SuggestionModelOutput {
 export interface SessionExport {
   exportedAt: string;
   transcript: string;
+  transcriptChunks: TranscriptChunk[];
   suggestionBatches: SuggestionBatch[];
   chatHistory: ChatMessage[];
   settingsSnapshot: AppSettings;
