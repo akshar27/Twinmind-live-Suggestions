@@ -1,5 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
 
+function getFriendlyGroqError(status: number) {
+  if (status === 401) {
+    return "Invalid API key. Please check your Groq API key in Settings and try again.";
+  }
+
+  if (status === 403) {
+    return "Your Groq API key does not have access to this model. Please check your Groq account permissions.";
+  }
+
+  if (status === 429) {
+    return "Groq rate limit reached. Please wait a moment and try again.";
+  }
+
+  if (status >= 500) {
+    return "Groq is temporarily unavailable. Please try again shortly.";
+  }
+
+  return "We could not transcribe the audio. Please try again.";
+}
+
 export async function POST(request: NextRequest) {
   try {
     const formData = await request.formData();
@@ -9,14 +29,14 @@ export async function POST(request: NextRequest) {
 
     if (!(audio instanceof File)) {
       return NextResponse.json(
-        { error: "Audio file is required" },
+        { error: "No audio was captured. Please record again." },
         { status: 400 }
       );
     }
 
     if (typeof groqApiKey !== "string" || !groqApiKey.trim()) {
       return NextResponse.json(
-        { error: "Groq API key is required" },
+        { error: "Please add your Groq API key in Settings before recording." },
         { status: 400 }
       );
     }
@@ -38,10 +58,10 @@ export async function POST(request: NextRequest) {
     );
 
     if (!response.ok) {
-      const errorText = await response.text();
+      await response.text(); // consume response, but don't expose raw provider JSON
       return NextResponse.json(
-        { error: `Groq transcription failed: ${response.status} ${errorText}` },
-        { status: 500 }
+        { error: getFriendlyGroqError(response.status) },
+        { status: response.status }
       );
     }
 
@@ -50,16 +70,22 @@ export async function POST(request: NextRequest) {
 
     if (!text || typeof text !== "string") {
       return NextResponse.json(
-        { error: "Transcription response was empty" },
-        { status: 500 }
+        {
+          error:
+            "We could not detect clear speech in this audio chunk. Please try speaking again.",
+        },
+        { status: 422 }
       );
     }
 
     return NextResponse.json({ text }, { status: 200 });
-  } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Unknown transcription error";
-
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json(
+      {
+        error:
+          "Something went wrong while transcribing audio. Please try again.",
+      },
+      { status: 500 }
+    );
   }
 }
